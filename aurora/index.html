@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D6537E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aurora">
+<title>Aurora</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SCHERMATA PRINCIPALE -->
+  <section id="screen-home" class="screen screen-home active">
+    <div class="home-top">
+      <div class="breath-dot" aria-hidden="true"></div>
+      <h1 class="home-title">Ciao Aurora,<br>stai avendo un attacco di panico?</h1>
+      <p class="home-sub">Va tutto bene. Sono qui con te. Scegli quello che ti serve adesso.</p>
+    </div>
+
+    <div class="tool-grid">
+      <button class="tool-card tool-breathe" data-target="screen-breathe">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </span>
+        <span class="tool-label">Respira con me</span>
+        <span class="tool-desc">Un esercizio guidato per calmare il respiro</span>
+      </button>
+
+      <button class="tool-card tool-hands" data-target="screen-hands">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11.5V6a1.5 1.5 0 0 1 3 0v7M17 13v-2a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 14.8a1.4 1.4 0 0 1 2.2-1.7L8 15"/></svg>
+        </span>
+        <span class="tool-label">Tieni occupate le mani</span>
+        <span class="tool-desc">Qualcosa da premere e stringere, al posto di farti male</span>
+      </button>
+
+      <button class="tool-card tool-ground" data-target="screen-ground">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+        </span>
+        <span class="tool-label">Torna qui, nella stanza</span>
+        <span class="tool-desc">Un piccolo esercizio per riportare l'attenzione al presente</span>
+      </button>
+
+      <button class="tool-card tool-contact" data-target="screen-contact">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 17.9c0 .4-.1.8-.3 1.2-.2.4-.5.7-.8.9-.6.5-1.4.7-2.1.7-3 0-5.9-1.5-8.2-3.8C7 14.6 5.5 11.7 5.5 8.7c0-.8.2-1.5.7-2.1.3-.3.6-.6.9-.8.4-.2.8-.3 1.2-.3h1.4c.6 0 1.1.4 1.3 1l.9 2.4c.2.5 0 1.1-.4 1.5l-.8.8c.6 1.5 1.7 2.6 3.2 3.2l.8-.8c.4-.4 1-.5 1.5-.4l2.4.9c.6.2 1 .7 1 1.3v1.5Z"/></svg>
+        </span>
+        <span class="tool-label">Scrivimi o chiamami</span>
+        <span class="tool-desc">Sono a un tocco di distanza</span>
+      </button>
+    </div>
+
+    <p class="home-footer">Non sei sola. Questo passerà.</p>
+  </section>
+
+  <!-- RESPIRO -->
+  <section id="screen-breathe" class="screen">
+    <button class="back-btn" data-back aria-label="Torna alla schermata principale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+      Indietro
+    </button>
+
+    <div class="breathe-wrap">
+      <div class="breathe-circle" id="breatheCircle">
+        <span id="breatheWord">Inspira</span>
+      </div>
+      <p class="breathe-help">Segui il cerchio. Si allarga quando inspiri, si stringe quando espiri. Niente da contare, niente da fare bene o male.</p>
+      <button class="ghost-btn" id="breatheToggle">Metti in pausa</button>
+    </div>
+  </section>
+
+  <!-- MANI -->
+  <section id="screen-hands" class="screen">
+    <button class="back-btn" data-back aria-label="Torna alla schermata principale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+      Indietro
+    </button>
+
+    <div class="hands-wrap">
+      <h2 class="screen-title">Le tue mani, non la tua pelle</h2>
+      <p class="screen-sub">Premi, stringi, lascia. Tieni le mani impegnate qui, finché il bisogno non passa.</p>
+
+      <div class="squeeze-zone" id="squeezeZone">
+        <div class="squeeze-ball" id="squeezeBall">
+          <span id="squeezeText">Premi qui</span>
+        </div>
+      </div>
+      <p class="squeeze-count" id="squeezeCount">0 strette</p>
+
+      <div class="hands-alt">
+        <p class="hands-alt-title">Altre cose da provare con le mani:</p>
+        <ul class="hands-alt-list">
+          <li>Intreccia le dita e stringi forte per 5 secondi, poi rilascia</li>
+          <li>Premi i palmi uno contro l'altro davanti al petto</li>
+          <li>Stringi un cuscino o una coperta tra le braccia</li>
+          <li>Tieni in mano qualcosa di freddo, come un bicchiere d'acqua</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUNDING -->
+  <section id="screen-ground" class="screen">
+    <button class="back-btn" data-back aria-label="Torna alla schermata principale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+      Indietro
+    </button>
+
+    <div class="ground-wrap">
+      <h2 class="screen-title">Sei qui, adesso</h2>
+      <p class="screen-sub">Vai con calma, un passo alla volta. Non c'è fretta.</p>
+      <div class="ground-steps" id="groundSteps"></div>
+      <div class="ground-nav">
+        <button class="ghost-btn" id="groundPrev">Indietro</button>
+        <button class="primary-btn" id="groundNext">Avanti</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTO -->
+  <section id="screen-contact" class="screen">
+    <button class="back-btn" data-back aria-label="Torna alla schermata principale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+      Indietro
+    </button>
+
+    <div class="contact-wrap">
+      <h2 class="screen-title">Non sei sola in questo</h2>
+      <p class="screen-sub">Quando sei pronta, puoi raggiungermi qui. Rispondo appena posso.</p>
+
+      <div class="contact-actions">
+        <a class="contact-btn contact-call" id="callBtn" href="tel:">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 17.9c0 .4-.1.8-.3 1.2-.2.4-.5.7-.8.9-.6.5-1.4.7-2.1.7-3 0-5.9-1.5-8.2-3.8C7 14.6 5.5 11.7 5.5 8.7c0-.8.2-1.5.7-2.1.3-.3.6-.6.9-.8.4-.2.8-.3 1.2-.3h1.4c.6 0 1.1.4 1.3 1l.9 2.4c.2.5 0 1.1-.4 1.5l-.8.8c.6 1.5 1.7 2.6 3.2 3.2l.8-.8c.4-.4 1-.5 1.5-.4l2.4.9c.6.2 1 .7 1 1.3v1.5Z"/></svg>
+          <span>Chiamami</span>
+        </a>
+        <a class="contact-btn contact-text" id="textBtn" href="sms:">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-1.1 4.2 8.5 8.5 0 0 1-7.4 4.3 8.4 8.4 0 0 1-4.2-1.1L3 20l1.1-5.3A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 7.3 4.1 8.4 8.4 0 0 1 11.5 3a8.5 8.5 0 0 1 8.5 8.5z"/></svg>
+          <span>Scrivimi un messaggio</span>
+        </a>
+      </div>
+
+      <button class="ghost-btn" id="editNumberBtn">Cambia il mio numero</button>
+
+      <div class="reassure-box">
+        <p class="reassure-title">Mentre aspetti</p>
+        <p class="reassure-text" id="reassureText"></p>
+        <button class="ghost-btn" id="reassureNext">Un altro messaggio</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

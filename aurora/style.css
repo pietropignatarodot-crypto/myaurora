@@ -1,0 +1,474 @@
+/* ====== Reset & base ====== */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+:root {
+  /* Rosa caldo, cipria, mai freddo o "plastico" */
+  --rose-50:  #FDF3F6;
+  --rose-100: #FBE6ED;
+  --rose-200: #F6CCDC;
+  --rose-300: #EFAAC4;
+  --rose-400: #E283A6;
+  --rose-500: #D6537E;
+  --rose-600: #B73E68;
+  --rose-700: #8E3A5C;
+  --rose-800: #5E2840;
+
+  --lav-100: #F1E9F3;
+  --lav-300: #D6BFDD;
+  --lav-500: #A47FB0;
+
+  --cream: #FFFBF8;
+  --ink: #4A2C3A;
+  --ink-soft: #8E6E7C;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --shadow-soft: 0 8px 24px rgba(183, 62, 104, 0.10);
+  --shadow-card: 0 4px 14px rgba(183, 62, 104, 0.08);
+
+  font-family: 'Quicksand', 'Nunito', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: linear-gradient(160deg, var(--rose-50) 0%, var(--cream) 55%, var(--lav-100) 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1, h2, h3 { font-weight: 700; margin: 0; }
+p { margin: 0; }
+button { font-family: inherit; }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ====== Screen switching ====== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) 22px 32px;
+  animation: fadeIn .35s ease;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Home ====== */
+.home-top {
+  text-align: center;
+  padding-top: 18px;
+  margin-bottom: 26px;
+}
+
+.breath-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rose-400);
+  margin: 0 auto 18px;
+  animation: pulseDot 3.6s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: .7; }
+  50% { transform: scale(1.8); opacity: 1; }
+}
+
+.home-title {
+  font-size: 28px;
+  line-height: 1.32;
+  color: var(--rose-700);
+  letter-spacing: -0.01em;
+}
+
+.home-sub {
+  display: block;
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.tool-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform .15s ease, box-shadow .15s ease;
+  color: var(--rose-800);
+}
+.tool-card:active { transform: scale(0.97); }
+
+.tool-breathe { background: linear-gradient(135deg, var(--rose-100), var(--rose-200)); }
+.tool-hands   { background: linear-gradient(135deg, var(--lav-100), var(--rose-100)); }
+.tool-ground  { background: linear-gradient(135deg, var(--rose-100), var(--lav-100)); }
+.tool-contact { background: linear-gradient(135deg, var(--rose-500), var(--rose-600)); color: var(--rose-50); }
+.tool-contact .tool-desc { color: var(--rose-100); }
+.tool-contact .tool-icon { color: var(--rose-50); }
+
+.tool-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--rose-600);
+  margin-bottom: 4px;
+}
+.tool-icon svg { width: 100%; height: 100%; }
+
+.tool-label {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tool-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.home-footer {
+  text-align: center;
+  margin-top: 26px;
+  color: var(--rose-500);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ====== Back button ====== */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--rose-600);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.back-btn svg { width: 20px; height: 20px; }
+
+.screen-title {
+  font-size: 24px;
+  color: var(--rose-700);
+  text-align: center;
+  margin-top: 4px;
+}
+.screen-sub {
+  display: block;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-top: 10px;
+  line-height: 1.5;
+  padding: 0 8px;
+}
+
+/* ====== Breathing ====== */
+.breathe-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.breathe-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--rose-300), var(--rose-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 0 0 16px rgba(214, 83, 126, 0.12), 0 0 0 32px rgba(214, 83, 126, 0.06);
+  transform: scale(0.78);
+  transition: transform 4s ease-in-out, background 4s ease;
+}
+.breathe-circle.expand {
+  transform: scale(1.18);
+  background: radial-gradient(circle at 35% 30%, var(--rose-400), var(--rose-600));
+}
+
+.breathe-help {
+  max-width: 320px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ====== Buttons ====== */
+.ghost-btn {
+  background: var(--rose-50);
+  border: 1.5px solid var(--rose-200);
+  color: var(--rose-700);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.ghost-btn:active { transform: scale(0.97); }
+
+.primary-btn {
+  background: var(--rose-500);
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+.primary-btn:active { transform: scale(0.97); }
+
+/* ====== Hands / squeeze ====== */
+.hands-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; }
+
+.squeeze-zone {
+  margin-top: 28px;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.squeeze-ball {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--lav-300), var(--rose-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .12s ease;
+  cursor: pointer;
+  user-select: none;
+}
+.squeeze-ball.pressed { transform: scale(0.82); }
+
+.squeeze-count {
+  margin-top: 16px;
+  color: var(--rose-600);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.hands-alt {
+  margin-top: 32px;
+  background: var(--rose-50);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  width: 100%;
+}
+.hands-alt-title {
+  font-weight: 700;
+  color: var(--rose-700);
+  font-size: 14.5px;
+  margin-bottom: 10px;
+}
+.hands-alt-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* ====== Grounding ====== */
+.ground-wrap { display: flex; flex-direction: column; flex: 1; }
+
+.ground-steps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.ground-step {
+  display: none;
+  text-align: center;
+  animation: fadeIn .35s ease;
+}
+.ground-step.active { display: block; }
+
+.ground-step-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rose-100);
+  color: var(--rose-700);
+  font-weight: 700;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.ground-step-text {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--rose-700);
+  line-height: 1.5;
+  max-width: 300px;
+}
+
+.ground-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ====== Contact ====== */
+.contact-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; }
+
+.contact-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  text-decoration: none;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.contact-btn svg { width: 22px; height: 22px; }
+.contact-btn:active { transform: scale(0.97); }
+
+.contact-call { background: var(--rose-500); color: white; }
+.contact-text { background: var(--rose-100); color: var(--rose-700); }
+
+#editNumberBtn { margin-top: 16px; }
+
+.reassure-box {
+  margin-top: 30px;
+  background: var(--lav-100);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  width: 100%;
+  text-align: center;
+}
+.reassure-title {
+  font-weight: 700;
+  color: var(--rose-700);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.reassure-text {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600;
+  min-height: 48px;
+}
+.reassure-box .ghost-btn { margin-top: 14px; }
+
+/* ====== Edit number modal ====== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(94, 40, 64, 0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 24px;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 12px 36px rgba(94,40,64,0.25);
+}
+.modal-box h3 {
+  color: var(--rose-700);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.modal-box p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.modal-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--rose-200);
+  font-size: 16px;
+  font-family: inherit;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 360px) {
+  .home-title { font-size: 24px; }
+  .breathe-circle { width: 150px; height: 150px; }
+}
